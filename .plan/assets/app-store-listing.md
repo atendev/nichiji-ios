@@ -1,6 +1,6 @@
 # App Store listing (v1.0, English U.S.)
 
-Approved in [Write the App Store metadata](../closed/055-write-the-app-store-metadata.md). Paste these fields into App Store Connect. `<legal name>` and `<support email>` are placeholders for the release wizard to fill in.
+Approved in [Write the App Store metadata](../closed/055-write-the-app-store-metadata.md). Paste these fields into App Store Connect. `<legal name>` is still a placeholder, filled in with the user before pasting.
 
 ## Fields
 
@@ -13,8 +13,8 @@ Approved in [Write the App Store metadata](../closed/055-write-the-app-store-met
 | Age rating | 4+ | |
 | Price | Free, with one in-app purchase | |
 | Copyright | © 2026 <legal name> | |
-| Support URL | https://atendev.github.io/nichiji-site/ | |
-| Privacy policy URL | https://atendev.github.io/nichiji-site/privacy/ | |
+| Support URL | https://nichiji.com/ | |
+| Privacy policy URL | https://nichiji.com/privacy/ | |
 | Privacy label | Data Not Collected | |
 | Availability | All storefronts, including Japan | |
 | Listing language | English (U.S.) | |
@@ -36,7 +36,7 @@ One Kanji. One Day. Every Day.
 Nichiji gives you one new kanji each day, with its meanings, on and kun readings, stroke order, example words and spoken readings. Practice writing it, and Nichiji brings it back for review until you know it.
 
 TODAY
-- A new kanji each day from the level you pick: JLPT N5 to N1 (unofficial estimate) or Jōyō school grades.
+- A new kanji each day from the level you pick: JLPT N5 to N1 (unofficial estimate) or Jōyō school grades, then name kanji and rarer ones.
 - Stroke order diagrams and a practice pad with an optional guide.
 - Example words from JMdict with readings and meanings.
 
@@ -45,7 +45,7 @@ REVIEW
 - Pick the card types, the order and the session size.
 
 DICTIONARY
-- Browse all 2,383 kanji by JLPT level or school grade.
+- Browse 6,407 kanji by JLPT level, school grade, name kanji and rarer ones.
 - Search by kanji, kana, romaji or English.
 
 YOUR PROGRESS
@@ -70,7 +70,7 @@ No account and no sign-in. Nichiji collects no data, and everything stays on you
 
 Dictionary data: KANJIDIC2 / JMdict (EDRDG), stroke order: KanjiVG. Full credits in Settings > About > Sources.
 
-Before upload, cut the photo lookup or handwriting search line if that feature did not ship (Guideline 2.3.1).
+Both photo lookup and handwriting search shipped in v1.0, so both Pro lines stay (Guideline 2.3.1).
 
 ## In-app purchase
 
@@ -86,7 +86,7 @@ Before upload, cut the photo lookup or handwriting search line if that feature d
 
 No account or sign-in. All content ships with the app, and it works offline. To reach the Nichiji Pro purchase, open You > Learned / History and tap "Export history", or open the widget guide in Settings and tap "Unlock lock screen widgets". Restore purchases is in Settings > Nichiji Pro.
 
-Add the photo lookup and handwriting search entry points here once they ship.
+Handwriting search and photo lookup are the "Draw a kanji" and "Scan a kanji" buttons at the top of the Dictionary tab. Without Pro, both open the purchase screen. Photo lookup reads the photo on the device and sends it nowhere.
 
 ## Screenshots
 

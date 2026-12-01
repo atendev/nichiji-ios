@@ -10,3 +10,5 @@ build/
 tools/dataset/.cache/
 __pycache__/
 .claude/
+site/node_modules/
+site/.wrangler/

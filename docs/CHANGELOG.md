@@ -4,6 +4,9 @@ All notable changes, ordered newest-first. Every commit gets a version bump.
 
 ---
 
+## v1.0.0
+- Prepare the App Store build. Add a privacy manifest (no tracking, no data collected, App Group and app `UserDefaults` reasons) to the app and the widget, App Store export options, a `make appstore` target that archives Release, and an `appstore` CI input that uploads it. Bump the version to 1.0.0 and refresh the EDRDG data to 2026-11-27. Add the support and privacy site in `site/` as a Cloudflare Worker for nichiji.com, not yet deployed. The listing gets the 6,407 kanji count and the Draw and Scan review notes, pending the user's final review. Nothing was built or run on the Linux host; CI is the check. Not tagged
+
 ## v0.40.2
 - Collapse groups in the Known kanji picker, now that it lists every level. Each group header has a chevron button that hides or shows its kanji, with Expanded or Collapsed for VoiceOver, as in Dictionary. Select all stays a separate button beside it. Groups start expanded and the collapsed set is not saved. Onboarding's Known kanji step uses the same picker and gets the same headers. Nothing was built or run on the Linux host; CI is the check. Not tagged
 

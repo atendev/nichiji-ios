@@ -1051,3 +1051,23 @@ The user answered the merge question with two changes and asked for CI before as
 - **Unanticipated TODOs**: The widget bundle was already over 8 MiB with fonts counted before this ticket (5.09 MiB data plus 4.03 MiB of fonts, 9.12 MiB). `tools/dataset/build.py` counts only the dataset files, so its budget check never saw it.
 - **Test Results**: Not run. The host has no Swift toolchain, so CI is the build, lint and test check.
 - **Audit**: See `.plan/assets/091-build-the-font-style-setting-report.md`.
+
+### Prepare the v1.0 release build (v1.0.0, in progress)
+
+#### Requirements Report
+- **Success Criteria**:
+  1. The app and widget bundles each carry `PrivacyInfo.xcprivacy`: no tracking, no collected data, and the `UserDefaults` reasons the code needs.
+  2. A Release archive exports with App Store options (no `testFlightInternalTestingOnly`) through `make appstore` and the CI `appstore` input, on the existing signing secrets.
+  3. Release ignores the dev unlock, and no ML Kit or CocoaPods code is linked.
+  4. The version is 1.0.0 and the bundled data is re-fetched and rebuilt.
+  5. The listing matches the shipped build, and the support and privacy pages are ready to publish.
+- **Scope Boundary**: In: the repo side of the release. Out, done with the user in chat instead of a `wizard.sh`: deploying the site, Email Routing, App Store Connect (purchase, metadata, label, storefronts, screenshots), the upload, the device checks and submission.
+- **Anticipated TODOs**: The copyright holder's name and the user's final listing review.
+- **Planned Tests**: The generator tests; the Worker redirect checked in Node and a `wrangler deploy --dry-run`; CI for build, lint and tests.
+
+#### Deviation Report
+- **Success Criteria**: 1 to 4 met in the repo. Release compiles neither `DEBUG` nor `DEV_UNLOCK`, so `ProEntitlementCache.load` returns `isDevUnlocked: false` and the toggle does not exist; no source, `project.yml` or Podfile mentions ML Kit. All 45 `@AppStorage` uses read the App Group suite and `.standard` is only a fallback, so the manifest lists `1C8F.1` and `CA92.1`. 5 is partly met: the listing's count was stale (2,383, now 6,407 after the Jinmeiyō and Hyōgai levels) and its review notes lacked the Draw and Scan entry points; the user reviews the copy at the end.
+- **Scope Boundary**: Changed by the user. The site moved from GitHub Pages on `atendev/nichiji-site` to a Cloudflare Worker in `site/` on nichiji.com, since the user owns nichiji.com and nichiji.app on Cloudflare. nichiji.app and both `www` hosts redirect to nichiji.com, and the support email is support@nichiji.com through Email Routing. No `wizard.sh`; the user wanted every step in chat.
+- **Unanticipated TODOs**: The dataset refresh moves `listIndex` for 3,530 Hyōgai kanji by one place (誹 and 饑 changed position). `listIndex` only orders the daily pool and is never stored, so progress is unaffected. JMdict lost 8 common words.
+- **Test Results**: Generator tests pass (61). Swift not built here; CI is the check.
+

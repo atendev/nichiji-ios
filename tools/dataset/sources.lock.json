@@ -2,16 +2,16 @@
   "JMdict_e.gz": {
     "enforced": false,
     "licence": "CC BY-SA 4.0 (EDRDG)",
-    "sha256": "7cbacefaf3264a72476327c7bff837348b239ea605ad7818d5cf79c7f5ea9dcb",
+    "sha256": "3e798b3387e5667f240732dda5b6f0541b77fa700da90f235d680ffbd709de43",
     "url": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
-    "version": "2026-10-31"
+    "version": "2026-11-27"
   },
   "kanjidic2.xml.gz": {
     "enforced": false,
     "licence": "CC BY-SA 4.0 (EDRDG)",
-    "sha256": "8e70bfa3a7a7df640e3ba254a80438201904d95df0fb23c9323476c2676d3346",
+    "sha256": "af6fafd267da4c807914420ca2393836e26efa66bf8fe911f6dc967a71283773",
     "url": "https://www.edrdg.org/kanjidic/kanjidic2.xml.gz",
-    "version": "2026-304"
+    "version": "2026-331"
   },
   "kanjivg-main.zip": {
     "enforced": true,

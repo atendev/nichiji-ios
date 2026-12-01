@@ -7,6 +7,10 @@ on:
         description: Upload a signed Internal build to TestFlight
         type: boolean
         default: false
+      appstore:
+        description: Upload a signed Release build for App Store review (overrides testflight)
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-${{ github.ref }}-${{ github.event_name }}
@@ -34,7 +38,7 @@ jobs:
 
   testflight:
     needs: build-test
-    if: inputs.testflight
+    if: inputs.testflight || inputs.appstore
     runs-on: xcode-27
     timeout-minutes: 45
     steps:
@@ -76,8 +80,8 @@ jobs:
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
-      - name: Archive and upload to TestFlight
-        run: make testflight
+      - name: Archive and upload to App Store Connect
+        run: make ${{ inputs.appstore && 'appstore' || 'testflight' }}
         # A re-run keeps its run number, so the attempt keeps each upload's build number unique.
         env:
           BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}

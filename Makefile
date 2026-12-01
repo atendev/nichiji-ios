@@ -5,7 +5,7 @@ BUILD_NUMBER ?= 1
 ASC_AUTH = -allowProvisioningUpdates -authenticationKeyPath "$(ASC_KEY_PATH)" \
 	-authenticationKeyID "$(ASC_KEY_ID)" -authenticationKeyIssuerID "$(ASC_ISSUER_ID)"
 
-.PHONY: generate build test lint testflight dataset dataset-fetch dataset-test
+.PHONY: generate build test lint testflight appstore dataset dataset-fetch dataset-test
 
 generate:
 	xcodegen generate
@@ -26,6 +26,15 @@ testflight: generate
 		CURRENT_PROJECT_VERSION=$(BUILD_NUMBER)
 	xcodebuild -exportArchive -archivePath build/Nichiji.xcarchive \
 		-exportOptionsPlist Config/ExportOptions-TestFlight.plist -exportPath build/export $(ASC_AUTH)
+
+# The App Store build: Release, no dev unlock, and open to external testers and review.
+appstore: generate
+	rm -rf build
+	xcodebuild archive -project Nichiji.xcodeproj -scheme $(SCHEME) -configuration Release \
+		-destination 'generic/platform=iOS' -archivePath build/Nichiji.xcarchive \
+		CURRENT_PROJECT_VERSION=$(BUILD_NUMBER)
+	xcodebuild -exportArchive -archivePath build/Nichiji.xcarchive \
+		-exportOptionsPlist Config/ExportOptions-AppStore.plist -exportPath build/export $(ASC_AUTH)
 
 dataset-fetch:
 	python3 -B tools/dataset/fetch.py
