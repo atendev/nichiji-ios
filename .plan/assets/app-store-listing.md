@@ -1,6 +1,6 @@
 # App Store listing (v1.0, English U.S.)
 
-Approved in [Write the App Store metadata](../closed/055-write-the-app-store-metadata.md). Paste these fields into App Store Connect. `<legal name>` is still a placeholder, filled in with the user before pasting.
+Approved in [Write the App Store metadata](../closed/055-write-the-app-store-metadata.md). Paste these fields into App Store Connect.
 
 ## Fields
 
@@ -12,7 +12,7 @@ Approved in [Write the App Store metadata](../closed/055-write-the-app-store-met
 | Secondary category | Reference | |
 | Age rating | 4+ | |
 | Price | Free, with one in-app purchase | |
-| Copyright | © 2026 <legal name> | |
+| Copyright | © 2026 Nathan T. Beene | |
 | Support URL | https://nichiji.com/ | |
 | Privacy policy URL | https://nichiji.com/privacy/ | |
 | Privacy label | Data Not Collected | |
