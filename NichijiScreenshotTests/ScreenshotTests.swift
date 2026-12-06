@@ -114,6 +114,7 @@ final class ScreenshotTests: XCTestCase {
         return app
     }
 
+    @MainActor
     private func wait(for element: XCUIElement, _ name: String) throws {
         guard element.waitForExistence(timeout: timeout) else {
             XCTFail("Timed out waiting for \(name)")
@@ -121,15 +122,18 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
+    @MainActor
     private func tap(_ element: XCUIElement, _ name: String) throws {
         try wait(for: element, name)
         element.tap()
     }
 
+    @MainActor
     private func pause() {
         Thread.sleep(forTimeInterval: settleDelay)
     }
 
+    @MainActor
     private func capture(_ name: String) {
         pause()
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())

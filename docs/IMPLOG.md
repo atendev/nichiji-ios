@@ -1071,3 +1071,21 @@ The user answered the merge question with two changes and asked for CI before as
 - **Unanticipated TODOs**: The dataset refresh moves `listIndex` for 3,530 Hyōgai kanji by one place (誹 and 饑 changed position). `listIndex` only orders the daily pool and is never stored, so progress is unaffected. JMdict lost 8 common words.
 - **Test Results**: Generator tests pass (61). Swift not built here; CI is the check.
 
+
+### Generate the App Store screenshots in CI (v1.0.0, in progress)
+
+#### Requirements Report
+- **Success Criteria**:
+  1. `make screenshots` produces seven PNGs at 1320 × 2868 from a simulator with no phone and no hand-taking, and a manual workflow uploads them.
+  2. The seed hooks exist only in a `Screenshots` configuration, so Release and Internal builds contain none of them.
+  3. The learner, clock and Pro state are fixed, so a re-run gives the same shots.
+- **Scope Boundary**: In: the configuration, seed, fixed clock and purchase service, the UI test, the script and the workflow. Out: iPad and 6.5" sets, localized shots, the App Store Connect upload.
+- **Anticipated TODOs**: The `xcresulttool` manifest shape and the StoreKit price on a CI run.
+- **Planned Tests**: The CI run itself; each PNG read by the agent.
+
+#### Deviation Report
+- **Success Criteria**: Met in the repo; the CI run decides 1.
+- **Scope Boundary**: Kept. The lock-screen shot is composed (the user accepted it).
+- **Unanticipated TODOs**: Today's kanji is not tappable, so shot 2 opens 学 from the Dictionary grid through a new `kanjiTile-<id>` identifier. `recordReview` never sets `firstLearnedAt`, so the seeded learned list ties and sorts by kanji.
+- **Test Results**: Not run locally (no Swift toolchain). The extractor accepts any manifest shape and fails loudly if it finds no shots.
+- **Audit**: Council of two seats (Claude, GPT; the Gemini seat model is not in the catalog, which the user accepted). Round 1: Claude 7, GPT 6, both on the guessed manifest shape. Round 3: Claude 8, GPT 10, APPROVE.

@@ -35,14 +35,26 @@ from pathlib import Path
 raw = Path("build/screenshots-raw")
 out = Path("build/screenshots")
 manifest = json.loads((raw / "manifest.json").read_text())
-count = 0
-for test in manifest:
-    for attachment in test.get("attachments", []):
-        name = attachment.get("suggestedHumanReadableName", "")
-        stem = name.split("_")[0]
-        if stem[:2].isdigit() and stem[2:3] == "-":
-            shutil.copy(raw / attachment["exportedFileName"], out / (stem + ".png"))
-            count += 1
+
+def attachments(node):
+    """Every attachment record in the manifest, whatever the nesting."""
+    if isinstance(node, dict):
+        if "exportedFileName" in node:
+            yield node
+        else:
+            for value in node.values():
+                yield from attachments(value)
+    elif isinstance(node, list):
+        for item in node:
+            yield from attachments(item)
+
+seen = set()
+for attachment in attachments(manifest):
+    stem = attachment.get("suggestedHumanReadableName", "").split("_")[0]
+    if stem[:2].isdigit() and stem[2:3] == "-" and stem not in seen:
+        shutil.copy(raw / attachment["exportedFileName"], out / (stem + ".png"))
+        seen.add(stem)
+count = len(seen)
 if count == 0:
     sys.exit("make screenshots: no screenshot attachments found in manifest.json")
 PY
