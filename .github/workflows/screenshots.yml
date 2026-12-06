@@ -2,6 +2,9 @@ name: Screenshots
 
 on:
   workflow_dispatch:
+  # Temporary: a new workflow file cannot be dispatched until it is on main. Remove before merge.
+  push:
+    branches: [feature/generate-the-app-store-screenshots]
 
 jobs:
   screenshots:
