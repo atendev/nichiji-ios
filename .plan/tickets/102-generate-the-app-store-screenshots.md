@@ -47,18 +47,18 @@ The iPad and 6.5" sets (the listing is iPhone 6.9" only), localized shots, and t
 
 ## Handoff
 
-Branch `feature/generate-the-app-store-screenshots` (off the 054 release branch), code at 8deffee9. Ticket claimed, mode AFK. User approved the decisions, the two-seat council and the composed lock-screen shot.
+Branch `feature/generate-the-app-store-screenshots`, last code commit 9d4151fc (pushed). Ticket claimed, AFK. Implementation council: round 1 Claude 7 / GPT 6 (manifest shape), round 2 Claude 7 / GPT 9, round 3 APPROVE Claude 8 / GPT 10 (two seats; Gemini model not in catalog, user accepted). Last audit round: 3 (this thread). Feature commit 75e361af.
 
 Done:
-- Decisions audited: round 1 and 2 of the decision council. Claude seat 6 then 8 (APPROVE), GPT seat 9 (APPROVE), Gemini seat unavailable (`gemini-4-argon-high` is not in the Antigravity catalog). Decisions are in `/tmp/claude-1000/-home-aten-Documents-Github-nichiji-ios/83a37925-2536-4ec6-b4fa-4566a66db2d0/scratchpad/102-decisions.md` (may be gone; they match the Question and the plan above).
-- Code written, not compiled, not linted, not audited: `Nichiji/Screenshots/*`, `NichijiScreenshotTests/ScreenshotTests.swift`, `tools/screenshots/make-screenshots.sh`, `.github/workflows/screenshots.yml`, plus hooks in `NichijiApp.swift`, `project.yml`, `Makefile`, `.swiftlint.yml` and a `kanjiTile-<id>` identifier in `DictionaryView.swift`.
+- Pipeline compiled and ran green on CI first try (run 47615121860). All 7 PNGs are 1320x2868 and were read: 01-today, 02-kanji-detail, 03-review (dark), 04-dictionary ("water" shows 水 then obscure kanji, accepted), 05-you (streak 42), 06-lock-screen, 07-paywall ($4.99).
+- Docs: CHANGELOG (folded into v1.0.0, no bump, since the app is unchanged), PROGRESS row, IMPLOG section written.
+- Lock-screen status bar was black on dark; fixed with `.preferredColorScheme(.dark)`, pushed as a wip commit, CI run 47616472586 started.
 
 Left, in order:
-1. Read the diff; check `make test` is unchanged and `xcodegen` accepts the new scheme.
-2. Implementation council audit (round 1 of the implementation audit; pick a working third seat or get the user's OK for two).
-3. Deviation: Today's kanji is not tappable, so shot 2 goes Dictionary tab, scroll, tap `kanjiTile-学`. Record it.
-4. Known gaps: `recordReview` never sets `firstLearnedAt`; `xcresulttool` manifest shape is guessed; lock-screen accessory views may lack `AccessoryWidgetBackground` outside a widget.
-5. Add `CHANGELOG.md` v1.0.0 entry lines and PROGRESS/IMPLOG notes; record the resolution; close the ticket (move to `closed/`, map Decisions and Frontier).
-6. Push, `gh workflow run screenshots.yml --ref <branch>`, watch, `gh run download`, read each PNG, iterate (expect 2-4 rounds; three failed CI fix attempts stops the run).
+1. `gh run download 47616472586 -n screenshots -D build/ci-shots`, read `06-lock-screen.png` (status bar clock should be white). Iterate if not (CI fix attempts used: 0 of 3).
+2. Remove the temporary `push:` trigger (and its comment) from `.github/workflows/screenshots.yml`; a new workflow cannot be dispatched until it is on main, so after merge the user runs it with workflow_dispatch.
+3. Council round 4 (two seats) on the lock-screen and trigger hunks, then commit (short style, no co-author) and push.
+4. Add Resolution to this ticket, delete this Handoff, run `python3 -I ~/.claude/skills/wayfinder-runner/wf-time.py close --slug <slug> --ticket 102 --name 'Generate the App Store screenshots in CI' --ticket-file <this file>`, move ticket to closed/, update map Decisions and Frontier.
+5. Decision report, then the end-of-run merge question (AskUserQuestion: Merge / Don't merge). Mention: the lock shot is composed, the Dictionary shot shows obscure kanji below 水, `firstLearnedAt` unset in the seed, deviation for shot 2.
 
-Files to read first: `project.yml`, `Nichiji/Screenshots/ScreenshotSeed.swift`, `NichijiScreenshotTests/ScreenshotTests.swift`, `tools/screenshots/make-screenshots.sh`.
+Files to read first: `.github/workflows/screenshots.yml`, `Nichiji/Screenshots/ScreenshotLockScreen.swift`, `tools/screenshots/make-screenshots.sh`.
