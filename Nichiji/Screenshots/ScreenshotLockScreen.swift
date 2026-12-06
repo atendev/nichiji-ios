@@ -35,6 +35,7 @@ struct ScreenshotLockScreen: View {
             .foregroundStyle(.white)
             .padding(.top, 96)
         }
+        .preferredColorScheme(.dark)
     }
 
     private var widgets: some View {
