@@ -44,3 +44,21 @@ The CI runner is a Mac (`runs-on: xcode-27`) and the user's machine is Linux, so
 The iPad and 6.5" sets (the listing is iPhone 6.9" only), localized shots, and the Pro purchase's review screenshot, which is the paywall shot reused (`07-paywall`).
 
 ## Resolution
+
+## Handoff
+
+Branch `feature/generate-the-app-store-screenshots` (off the 054 release branch), code at 8deffee9. Ticket claimed, mode AFK. User approved the decisions, the two-seat council and the composed lock-screen shot.
+
+Done:
+- Decisions audited: round 1 and 2 of the decision council. Claude seat 6 then 8 (APPROVE), GPT seat 9 (APPROVE), Gemini seat unavailable (`gemini-4-argon-high` is not in the Antigravity catalog). Decisions are in `/tmp/claude-1000/-home-aten-Documents-Github-nichiji-ios/83a37925-2536-4ec6-b4fa-4566a66db2d0/scratchpad/102-decisions.md` (may be gone; they match the Question and the plan above).
+- Code written, not compiled, not linted, not audited: `Nichiji/Screenshots/*`, `NichijiScreenshotTests/ScreenshotTests.swift`, `tools/screenshots/make-screenshots.sh`, `.github/workflows/screenshots.yml`, plus hooks in `NichijiApp.swift`, `project.yml`, `Makefile`, `.swiftlint.yml` and a `kanjiTile-<id>` identifier in `DictionaryView.swift`.
+
+Left, in order:
+1. Read the diff; check `make test` is unchanged and `xcodegen` accepts the new scheme.
+2. Implementation council audit (round 1 of the implementation audit; pick a working third seat or get the user's OK for two).
+3. Deviation: Today's kanji is not tappable, so shot 2 goes Dictionary tab, scroll, tap `kanjiTile-学`. Record it.
+4. Known gaps: `recordReview` never sets `firstLearnedAt`; `xcresulttool` manifest shape is guessed; lock-screen accessory views may lack `AccessoryWidgetBackground` outside a widget.
+5. Add `CHANGELOG.md` v1.0.0 entry lines and PROGRESS/IMPLOG notes; record the resolution; close the ticket (move to `closed/`, map Decisions and Frontier).
+6. Push, `gh workflow run screenshots.yml --ref <branch>`, watch, `gh run download`, read each PNG, iterate (expect 2-4 rounds; three failed CI fix attempts stops the run).
+
+Files to read first: `project.yml`, `Nichiji/Screenshots/ScreenshotSeed.swift`, `NichijiScreenshotTests/ScreenshotTests.swift`, `tools/screenshots/make-screenshots.sh`.
