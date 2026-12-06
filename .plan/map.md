@@ -119,3 +119,4 @@ Work runs in this order. Ticket numbers follow it, so the runner's "first fronti
 
 - [Collect handwriting drawings from other learners](tickets/072-collect-handwriting-drawings-from-other-learners.md) (task, HITL)
 - [Prepare the v1.0 release build](tickets/054-prepare-the-v1-release-build.md) (task, HITL). The camera scan stage is built; its device checks go with the release build.
+- [Generate the App Store screenshots in CI](tickets/102-generate-the-app-store-screenshots.md) (task, HITL). Draft plan waiting for the user's approval; the screenshots feed the release build's submission.

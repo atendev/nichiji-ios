@@ -290,6 +290,7 @@ private extension DictionaryView {
                 .buttonStyle(.plain)
                 .accessibilityLabel(KanjiGridTile.accessibilityLabel(kanji: entry.id, meaning: entry.primaryMeaning))
                 .accessibilityHint("Opens kanji details")
+                .accessibilityIdentifier("kanjiTile-\(entry.id)")
             }
         }
         .frame(height: tileSide, alignment: .leading)

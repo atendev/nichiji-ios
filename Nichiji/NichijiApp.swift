@@ -22,6 +22,9 @@ struct NichijiApp: App {
     @State private var proAccess: ProAccessModel
 
     init() {
+        #if SCREENSHOTS
+        ScreenshotLaunch.current?.prepare()
+        #endif
         // Seed Bold Text before the first frame. The root modifier keeps it live afterwards.
         BoldTextStore.shared.update(isEnabled: UIAccessibility.isBoldTextEnabled)
         Self.reloadWidgetsIfBoldTextChanged()
@@ -30,7 +33,7 @@ struct NichijiApp: App {
             let container = try Self.makeModelContainer(for: schema)
             let contentStore = BundledKanjiContentStore()
             let learnerStore = SwiftDataLearnerStore(modelContainer: container)
-            let dayProvider = SystemDayProvider()
+            let dayProvider = Self.makeDayProvider()
             let defaults = UserDefaults(suiteName: AppStorageGroup.suiteName) ?? .standard
             self.modelContainer = container
             let dailyKanjiService = DefaultDailyKanjiService(
@@ -55,7 +58,7 @@ struct NichijiApp: App {
                 widgetRefresher: SystemWidgetRefresher()
             )
             self._proAccess = State(
-                initialValue: ProAccessModel(service: StoreKitPurchaseService(), widgetRefresher: SystemWidgetRefresher())
+                initialValue: ProAccessModel(service: Self.makePurchaseService(), widgetRefresher: SystemWidgetRefresher())
             )
         } catch {
             fatalError("Unable to initialize the learner store: \(error)")
@@ -66,7 +69,7 @@ struct NichijiApp: App {
     /// container is unavailable (hosted unit tests and sideloaded installs).
     private static func makeModelContainer(for schema: Schema) throws -> ModelContainer {
         // Hosted unit tests launch the app unsigned, so the App Group container is unavailable.
-        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil {
+        if usesInMemoryStore {
             return try ModelContainer(
                 for: schema,
                 configurations: ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
@@ -98,6 +101,29 @@ struct NichijiApp: App {
         )
     }
 
+    private static var usesInMemoryStore: Bool {
+        #if SCREENSHOTS
+        if ScreenshotLaunch.current != nil { return true }
+        #endif
+        return ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    }
+
+    private static func makeDayProvider() -> any DayProvider {
+        #if SCREENSHOTS
+        if ScreenshotLaunch.current != nil { return FixedDayProvider() }
+        #endif
+        return SystemDayProvider()
+    }
+
+    private static func makePurchaseService() -> any PurchaseService {
+        #if SCREENSHOTS
+        if let launch = ScreenshotLaunch.current {
+            return ScreenshotPurchaseService(access: launch.isPro ? .purchased : .locked)
+        }
+        #endif
+        return StoreKitPurchaseService()
+    }
+
     /// Reloads the widget timelines when Bold Text differs from the value the app last saw, which also catches a toggle made while the app was closed.
     private static func reloadWidgetsIfBoldTextChanged() {
         let defaults = UserDefaults(suiteName: AppStorageGroup.suiteName) ?? .standard
@@ -106,9 +132,17 @@ struct NichijiApp: App {
         }
     }
 
+    @ViewBuilder private var rootContent: some View {
+        #if SCREENSHOTS
+        ScreenshotGate(launch: ScreenshotLaunch.current, services: services) { ContentView() }
+        #else
+        ContentView()
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            rootContent
                 .japaneseTypesetting()
                 .honoursBoldText {
                     Self.reloadWidgetsIfBoldTextChanged()

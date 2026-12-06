@@ -5,7 +5,7 @@ BUILD_NUMBER ?= 1
 ASC_AUTH = -allowProvisioningUpdates -authenticationKeyPath "$(ASC_KEY_PATH)" \
 	-authenticationKeyID "$(ASC_KEY_ID)" -authenticationKeyIssuerID "$(ASC_ISSUER_ID)"
 
-.PHONY: generate build test lint testflight appstore dataset dataset-fetch dataset-test
+.PHONY: generate build test screenshots lint testflight appstore dataset dataset-fetch dataset-test
 
 generate:
 	xcodegen generate
@@ -15,6 +15,10 @@ build: generate
 
 test: generate
 	xcodebuild test -project Nichiji.xcodeproj -scheme $(SCHEME) -destination '$(DESTINATION)'
+
+# The seven App Store screenshots, into build/screenshots/.
+screenshots:
+	tools/screenshots/make-screenshots.sh
 
 lint:
 	swiftlint --strict
