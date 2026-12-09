@@ -90,4 +90,4 @@ Handwriting search and photo lookup are the "Draw a kanji" and "Scan a kanji" bu
 
 ## Screenshots
 
-iPhone 6.9" only, from a device or simulator run of the release build. Light mode, with one dark shot. In order: Today, kanji detail, Review session, Dictionary search, You tab, a lock-screen widget, the paywall.
+iPhone 6.9" only, from a device or simulator run of the release build. Light mode, with one dark shot. In order: Today, kanji detail, Review session, Dictionary search, You tab, a lock-screen widget, the paywall. `make screenshots` makes all but the lock-screen widget shot, which is taken by hand on a phone.

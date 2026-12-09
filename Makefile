@@ -16,7 +16,7 @@ build: generate
 test: generate
 	xcodebuild test -project Nichiji.xcodeproj -scheme $(SCHEME) -destination '$(DESTINATION)'
 
-# The seven App Store screenshots, into build/screenshots/.
+# Six of the seven App Store screenshots, into build/screenshots/.
 screenshots:
 	tools/screenshots/make-screenshots.sh
 

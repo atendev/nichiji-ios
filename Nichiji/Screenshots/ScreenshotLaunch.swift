@@ -5,24 +5,16 @@ import UIKit
 
 /// The App Store screenshot run, read from launch arguments. Without `-screenshotSeed` the app starts normally.
 struct ScreenshotLaunch: Sendable {
-    enum Screen: Sendable {
-        case app
-        case lockScreen
-    }
-
     /// Argument names, mirrored in `NichijiScreenshotTests/ScreenshotTests.swift`.
     enum Argument {
         static let seed = "-screenshotSeed"
         static let pro = "-screenshotPro"
-        static let screen = "-screenshotScreen"
         static let dark = "-screenshotDark"
         static let proUnlocked = "unlocked"
-        static let lockScreen = "lockScreen"
     }
 
     let isPro: Bool
     let isDark: Bool
-    let screen: Screen
 
     static let current = ScreenshotLaunch(arguments: ProcessInfo.processInfo.arguments)
 
@@ -30,7 +22,6 @@ struct ScreenshotLaunch: Sendable {
         guard arguments.contains(Argument.seed) else { return nil }
         isPro = Self.value(after: Argument.pro, in: arguments) == Argument.proUnlocked
         isDark = arguments.contains(Argument.dark)
-        screen = Self.value(after: Argument.screen, in: arguments) == Argument.lockScreen ? .lockScreen : .app
     }
 
     private static func value(after name: String, in arguments: [String]) -> String? {

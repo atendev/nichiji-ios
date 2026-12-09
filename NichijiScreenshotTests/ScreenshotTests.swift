@@ -7,7 +7,6 @@ enum ScreenshotArgument {
     static let seed = ["-screenshotSeed", "1"]
     static let proUnlocked = ["-screenshotPro", "unlocked"]
     static let proLocked = ["-screenshotPro", "locked"]
-    static let lockScreen = ["-screenshotScreen", "lockScreen"]
     static let dark = ["-screenshotDark"]
 }
 
@@ -26,7 +25,6 @@ final class ScreenshotTests: XCTestCase {
         try shootReview()
         try shootDictionarySearch()
         try shootYou()
-        try shootLockScreen()
         try shootPaywall()
     }
 
@@ -82,13 +80,6 @@ final class ScreenshotTests: XCTestCase {
         try tap(app.tabBars.buttons["You"], "the You tab")
         try wait(for: app.staticTexts["You"].firstMatch, "the You header")
         capture("05-you")
-    }
-
-    @MainActor
-    private func shootLockScreen() throws {
-        let app = launch(ScreenshotArgument.proUnlocked + ScreenshotArgument.lockScreen)
-        try wait(for: app.staticTexts["9:41"], "the composed lock screen")
-        capture("06-lock-screen")
     }
 
     @MainActor

@@ -18,14 +18,14 @@ struct ScreenshotGate<Content: View>: View {
     }
 
     var body: some View {
-        if let launch {
-            gated(launch)
+        if launch != nil {
+            gated
         } else {
             content
         }
     }
 
-    private func gated(_ launch: ScreenshotLaunch) -> some View {
+    private var gated: some View {
         ZStack {
             Color.nichijiSurface.ignoresSafeArea()
             if let failure {
@@ -33,10 +33,7 @@ struct ScreenshotGate<Content: View>: View {
                     .font(.nichijiCallout)
                     .padding()
             } else if isSeeded {
-                switch launch.screen {
-                case .app: content
-                case .lockScreen: ScreenshotLockScreen()
-                }
+                content
             }
         }
         .task { await seed() }

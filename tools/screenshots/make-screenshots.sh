@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Runs the screenshot UI test on an iPhone Pro Max simulator and writes build/screenshots/01-today.png to 07-paywall.png.
+# There is no 06: the lock screen widget shot is taken by hand on a phone.
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
@@ -60,9 +61,9 @@ if count == 0:
 PY
 
 pngs=$(find build/screenshots -name '*.png' | wc -l | tr -d ' ')
-[ "$pngs" = "7" ] || fail "expected 7 screenshots, found $pngs"
+[ "$pngs" = "6" ] || fail "expected 6 screenshots, found $pngs"
 for file in build/screenshots/*.png; do
   size=$(sips -g pixelWidth -g pixelHeight "$file" | awk '/pixelWidth/ {w=$2} /pixelHeight/ {h=$2} END {print w "x" h}')
   [ "$size" = "1320x2868" ] || fail "$file is $size, expected 1320x2868"
 done
-echo "Wrote 7 screenshots to build/screenshots"
+echo "Wrote 6 screenshots to build/screenshots"

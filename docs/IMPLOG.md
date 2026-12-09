@@ -1076,7 +1076,7 @@ The user answered the merge question with two changes and asked for CI before as
 
 #### Requirements Report
 - **Success Criteria**:
-  1. `make screenshots` produces seven PNGs at 1320 × 2868 from a simulator with no phone and no hand-taking, and a manual workflow uploads them.
+  1. `make screenshots` produces seven PNGs at 1320 × 2868 from a simulator with no phone and no hand-taking, and a manual workflow uploads them. Changed by the user after seeing the run: six, with the lock screen shot taken by hand.
   2. The seed hooks exist only in a `Screenshots` configuration, so Release and Internal builds contain none of them.
   3. The learner, clock and Pro state are fixed, so a re-run gives the same shots.
 - **Scope Boundary**: In: the configuration, seed, fixed clock and purchase service, the UI test, the script and the workflow. Out: iPad and 6.5" sets, localized shots, the App Store Connect upload.
@@ -1085,7 +1085,7 @@ The user answered the merge question with two changes and asked for CI before as
 
 #### Deviation Report
 - **Success Criteria**: Met in the repo; the CI run decides 1.
-- **Scope Boundary**: Kept. The lock-screen shot is composed (the user accepted it).
+- **Scope Boundary**: Changed by the user. The composed lock-screen shot did not look like the real lock screen, so the generator no longer makes it and the user captures it on their phone.
 - **Unanticipated TODOs**: Today's kanji is not tappable, so shot 2 opens 学 from the Dictionary grid through a new `kanjiTile-<id>` identifier. `recordReview` never sets `firstLearnedAt`, so the seeded learned list ties and sorts by kanji.
 - **Test Results**: Not run locally (no Swift toolchain). The extractor accepts any manifest shape and fails loudly if it finds no shots.
-- **Audit**: Council of two seats (Claude, GPT; the Gemini seat model is not in the catalog, which the user accepted). Round 1: Claude 7, GPT 6, both on the guessed manifest shape. Round 3: Claude 8, GPT 10, APPROVE.
+- **Audit**: Council of two seats (Claude, GPT; the Gemini seat model is not in the catalog, which the user accepted). Round 1: Claude 7, GPT 6, both on the guessed manifest shape. Round 3: Claude 8, GPT 10, APPROVE. Round 4, on dropping the lock-screen shot: Claude 8, GPT 9, APPROVE.
