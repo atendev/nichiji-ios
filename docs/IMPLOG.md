@@ -1072,7 +1072,7 @@ The user answered the merge question with two changes and asked for CI before as
 - **Test Results**: Generator tests pass (61). Swift not built here; CI is the check.
 
 
-### Generate the App Store screenshots in CI (v1.0.0, in progress)
+### Generate the App Store screenshots in CI (v1.0.0)
 
 #### Requirements Report
 - **Success Criteria**:
@@ -1084,7 +1084,7 @@ The user answered the merge question with two changes and asked for CI before as
 - **Planned Tests**: The CI run itself; each PNG read by the agent.
 
 #### Deviation Report
-- **Success Criteria**: Met in the repo; the CI run decides 1.
+- **Success Criteria**: Met. CI run 48210850758 made the six PNGs.
 - **Scope Boundary**: Changed by the user. The composed lock-screen shot did not look like the real lock screen, so the generator no longer makes it and the user captures it on their phone.
 - **Unanticipated TODOs**: Today's kanji is not tappable, so shot 2 opens 学 from the Dictionary grid through a new `kanjiTile-<id>` identifier. `recordReview` never sets `firstLearnedAt`, so the seeded learned list ties and sorts by kanji.
 - **Test Results**: Not run locally (no Swift toolchain). The extractor accepts any manifest shape and fails loudly if it finds no shots.

@@ -3,9 +3,9 @@ id: "102"
 title: Generate the App Store screenshots in CI
 type: task
 mode: AFK
-status: open
+status: closed
 blocked_by: []
-claimed: true
+claimed: false
 ---
 
 ## Question
@@ -14,8 +14,8 @@ Can a CI run produce the seven 6.9" App Store screenshots (1320 × 2868) from th
 
 ## Notes
 
-Skills: `unslop`. Status: draft plan, waiting for the user to approve the decisions below. Flip `mode` to AFK once they do.
-The shots come from [app-store-listing.md](../assets/app-store-listing.md): Today, kanji detail, Review session, Dictionary search, You tab, a lock-screen widget, the paywall, in that order, light mode with one dark shot. "Prepare the v1.0 release build" ([054](054-prepare-the-v1-release-build.md)) needs them before submission.
+Skills: `unslop`. The plan below is as drafted; see Resolution for what changed.
+The shots come from [app-store-listing.md](../assets/app-store-listing.md): Today, kanji detail, Review session, Dictionary search, You tab, a lock-screen widget, the paywall, in that order, light mode with one dark shot. "Prepare the v1.0 release build" ([054](../tickets/054-prepare-the-v1-release-build.md)) needs them before submission.
 The CI runner is a Mac (`runs-on: xcode-27`) and the user's machine is Linux, so everything runs in CI. The agent downloads the artifact with `gh run download` and checks each image before the user sees it.
 
 ### How it works
@@ -45,20 +45,12 @@ The iPad and 6.5" sets (the listing is iPhone 6.9" only), localized shots, and t
 
 ## Resolution
 
-## Handoff
+Yes for six of the seven. `make screenshots` and the manual `Screenshots` workflow produce `01-today`, `02-kanji-detail`, `03-review` (dark), `04-dictionary`, `05-you` and `07-paywall` at 1320 × 2868. CI run 48210850758 made them, pixel-identical to the previous run.
 
-Branch `feature/generate-the-app-store-screenshots`, last code commit 9d4151fc (pushed). Ticket claimed, AFK. Implementation council: round 1 Claude 7 / GPT 6 (manifest shape), round 2 Claude 7 / GPT 9, round 3 APPROVE Claude 8 / GPT 10 (two seats; Gemini model not in catalog, user accepted). Last audit round: 3 (this thread). Feature commit 75e361af.
+The lock-screen widget shot (slot 6) is taken by hand on a phone. The composed version did not look like a real lock screen, so the user dropped it. Internal TestFlight build 176.1 (run 48210872160) has the Pro unlock for that capture.
 
-Done:
-- Pipeline compiled and ran green on CI first try (run 47615121860). All 7 PNGs are 1320x2868 and were read: 01-today, 02-kanji-detail, 03-review (dark), 04-dictionary ("water" shows 水 then obscure kanji, accepted), 05-you (streak 42), 06-lock-screen, 07-paywall ($4.99).
-- Docs: CHANGELOG (folded into v1.0.0, no bump, since the app is unchanged), PROGRESS row, IMPLOG section written.
-- Lock-screen status bar was black on dark; fixed with `.preferredColorScheme(.dark)`, pushed as a wip commit, CI run 47616472586 started.
+The workflow lives in `.github/workflows/screenshots.yml`, not as a `ci.yml` input as drafted above. It can be run by hand only once it is on `main`.
 
-Left, in order:
-1. `gh run download 47616472586 -n screenshots -D build/ci-shots`, read `06-lock-screen.png` (status bar clock should be white). Iterate if not (CI fix attempts used: 0 of 3).
-2. Remove the temporary `push:` trigger (and its comment) from `.github/workflows/screenshots.yml`; a new workflow cannot be dispatched until it is on main, so after merge the user runs it with workflow_dispatch.
-3. Council round 4 (two seats) on the lock-screen and trigger hunks, then commit (short style, no co-author) and push.
-4. Add Resolution to this ticket, delete this Handoff, run `python3 -I ~/.claude/skills/wayfinder-runner/wf-time.py close --slug <slug> --ticket 102 --name 'Generate the App Store screenshots in CI' --ticket-file <this file>`, move ticket to closed/, update map Decisions and Frontier.
-5. Decision report, then the end-of-run merge question (AskUserQuestion: Merge / Don't merge). Mention: the lock shot is composed, the Dictionary shot shows obscure kanji below 水, `firstLearnedAt` unset in the seed, deviation for shot 2.
+Council: round 3 approved the seven-shot pipeline (Claude 8, GPT 10). Round 4 approved dropping shot 6 and the temporary push trigger (Claude 8, GPT 9).
 
-Files to read first: `.github/workflows/screenshots.yml`, `Nichiji/Screenshots/ScreenshotLockScreen.swift`, `tools/screenshots/make-screenshots.sh`.
+Known limits: the Dictionary shot lists rare kanji after 水. Shots 1 and 2 look much alike, and neither reaches stroke order or example words. The user saw the images and said all but the lock screen look good.

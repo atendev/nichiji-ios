@@ -99,6 +99,7 @@ Work runs in this order. Ticket numbers follow it, so the runner's "first fronti
 - [Find a licensable JLPT N5-N1 kanji list](closed/033-jlpt-kanji-list-source.md): Use Jonathan Waller's CC BY lists pinned through OpenJLPT commit `0d1d341`, labelled as an unofficial estimate; 172 Jōyō kanji lack a level, and the dataset ticket decides whether OpenJLPT's CC BY-SA supplements fill them.
 - [Reconcile docs and stale TODOs with v0.6.0](closed/031-reconcile-docs-and-stale-todos.md): Marked Slices 1-11 `tested`, pointed the `DESIGN.md` status at v0.6.0 and this map, and retargeted stale TODOs to the tickets that replace them.
 - [Open Today from a widget tap](closed/032-widget-deep-link-to-today.md): Both widgets open `nichiji://today` through `.widgetURL`; the app selects Today and closes Settings, with no URL scheme registration needed.
+- [Generate the App Store screenshots in CI](closed/102-generate-the-app-store-screenshots.md): the manual `Screenshots` workflow makes six of the seven shots from a seeded `Screenshots` configuration. The lock-screen widget shot is taken by hand on a phone, since a drawn lock screen did not look real.
 
 ## Not yet specified
 
@@ -119,4 +120,3 @@ Work runs in this order. Ticket numbers follow it, so the runner's "first fronti
 
 - [Collect handwriting drawings from other learners](tickets/072-collect-handwriting-drawings-from-other-learners.md) (task, HITL)
 - [Prepare the v1.0 release build](tickets/054-prepare-the-v1-release-build.md) (task, HITL). The camera scan stage is built; its device checks go with the release build.
-- [Generate the App Store screenshots in CI](tickets/102-generate-the-app-store-screenshots.md) (task, HITL). Draft plan waiting for the user's approval; the screenshots feed the release build's submission.
