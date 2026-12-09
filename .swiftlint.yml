@@ -2,6 +2,7 @@ included:
   - Nichiji
   - NichijiTests
   - NichijiUITests
+  - NichijiScreenshotTests
 
 disabled_rules:
   - todo

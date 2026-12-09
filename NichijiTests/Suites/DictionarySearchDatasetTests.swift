@@ -30,7 +30,7 @@ struct DictionarySearchDatasetTests {
     func wordsDecode() throws {
         let words = try Self.decode([SearchWord].self, file: "words.json")
 
-        #expect(words.count == 19_025)
+        #expect(words.count == 19_017)
         #expect(words.allSatisfy { (1...53).contains($0.rank) })
     }
 

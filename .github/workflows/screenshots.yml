@@ -1,0 +1,49 @@
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show toolchain
+        run: xcodebuild -version
+      - name: Install tools
+        run: brew install xcodegen swiftlint
+      - name: Lint
+        run: make lint
+      - name: Keep the screenshot flag out of the shipping configs
+        run: |
+          python3 -I - <<'PY'
+          import re, sys
+          inside = False
+          bad = []
+          for number, line in enumerate(open("project.yml"), 1):
+              if re.match(r"^    Screenshots:\s*$", line):
+                  inside = True
+                  continue
+              if inside and line.strip() and not line.startswith("     "):
+                  inside = False
+              if "SCREENSHOTS" in line and not inside:
+                  bad.append(number)
+          if bad:
+              sys.exit("SCREENSHOTS outside the Screenshots config in project.yml, lines: %s" % bad)
+          PY
+      - name: Take the screenshots
+        run: make screenshots
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: build/screenshots/
+          retention-days: 14
+      - name: Upload result bundle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-xcresult
+          path: build/screenshots.xcresult
+          retention-days: 14

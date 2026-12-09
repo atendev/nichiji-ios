@@ -1051,3 +1051,41 @@ The user answered the merge question with two changes and asked for CI before as
 - **Unanticipated TODOs**: The widget bundle was already over 8 MiB with fonts counted before this ticket (5.09 MiB data plus 4.03 MiB of fonts, 9.12 MiB). `tools/dataset/build.py` counts only the dataset files, so its budget check never saw it.
 - **Test Results**: Not run. The host has no Swift toolchain, so CI is the build, lint and test check.
 - **Audit**: See `.plan/assets/091-build-the-font-style-setting-report.md`.
+
+### Prepare the v1.0 release build (v1.0.0, in progress)
+
+#### Requirements Report
+- **Success Criteria**:
+  1. The app and widget bundles each carry `PrivacyInfo.xcprivacy`: no tracking, no collected data, and the `UserDefaults` reasons the code needs.
+  2. A Release archive exports with App Store options (no `testFlightInternalTestingOnly`) through `make appstore` and the CI `appstore` input, on the existing signing secrets.
+  3. Release ignores the dev unlock, and no ML Kit or CocoaPods code is linked.
+  4. The version is 1.0.0 and the bundled data is re-fetched and rebuilt.
+  5. The listing matches the shipped build, and the support and privacy pages are ready to publish.
+- **Scope Boundary**: In: the repo side of the release. Out, done with the user in chat instead of a `wizard.sh`: deploying the site, Email Routing, App Store Connect (purchase, metadata, label, storefronts, screenshots), the upload, the device checks and submission.
+- **Anticipated TODOs**: The copyright holder's name and the user's final listing review.
+- **Planned Tests**: The generator tests; the Worker redirect checked in Node and a `wrangler deploy --dry-run`; CI for build, lint and tests.
+
+#### Deviation Report
+- **Success Criteria**: 1 to 4 met in the repo. Release compiles neither `DEBUG` nor `DEV_UNLOCK`, so `ProEntitlementCache.load` returns `isDevUnlocked: false` and the toggle does not exist; no source, `project.yml` or Podfile mentions ML Kit. All 45 `@AppStorage` uses read the App Group suite and `.standard` is only a fallback, so the manifest lists `1C8F.1` and `CA92.1`. 5 is partly met: the listing's count was stale (2,383, now 6,407 after the Jinmeiyō and Hyōgai levels) and its review notes lacked the Draw and Scan entry points; the user reviews the copy at the end.
+- **Scope Boundary**: Changed by the user. The site moved from GitHub Pages on `atendev/nichiji-site` to a Cloudflare Worker in `site/` on nichiji.com, since the user owns nichiji.com and nichiji.app on Cloudflare. nichiji.app and both `www` hosts redirect to nichiji.com, and the support email is support@nichiji.com through Email Routing. No `wizard.sh`; the user wanted every step in chat.
+- **Unanticipated TODOs**: The dataset refresh moves `listIndex` for 3,530 Hyōgai kanji by one place (誹 and 饑 changed position). `listIndex` only orders the daily pool and is never stored, so progress is unaffected. JMdict lost 8 common words.
+- **Test Results**: Generator tests pass (61). Swift not built here; CI is the check.
+
+
+### Generate the App Store screenshots in CI (v1.0.0)
+
+#### Requirements Report
+- **Success Criteria**:
+  1. `make screenshots` produces seven PNGs at 1320 × 2868 from a simulator with no phone and no hand-taking, and a manual workflow uploads them. Changed by the user after seeing the run: six, with the lock screen shot taken by hand.
+  2. The seed hooks exist only in a `Screenshots` configuration, so Release and Internal builds contain none of them.
+  3. The learner, clock and Pro state are fixed, so a re-run gives the same shots.
+- **Scope Boundary**: In: the configuration, seed, fixed clock and purchase service, the UI test, the script and the workflow. Out: iPad and 6.5" sets, localized shots, the App Store Connect upload.
+- **Anticipated TODOs**: The `xcresulttool` manifest shape and the StoreKit price on a CI run.
+- **Planned Tests**: The CI run itself; each PNG read by the agent.
+
+#### Deviation Report
+- **Success Criteria**: Met. CI run 48210850758 made the six PNGs.
+- **Scope Boundary**: Changed by the user. The composed lock-screen shot did not look like the real lock screen, so the generator no longer makes it and the user captures it on their phone.
+- **Unanticipated TODOs**: Today's kanji is not tappable, so shot 2 opens 学 from the Dictionary grid through a new `kanjiTile-<id>` identifier. `recordReview` never sets `firstLearnedAt`, so the seeded learned list ties and sorts by kanji.
+- **Test Results**: Not run locally (no Swift toolchain). The extractor accepts any manifest shape and fails loudly if it finds no shots.
+- **Audit**: Council of two seats (Claude, GPT; the Gemini seat model is not in the catalog, which the user accepted). Round 1: Claude 7, GPT 6, both on the guessed manifest shape. Round 3: Claude 8, GPT 10, APPROVE. Round 4, on dropping the lock-screen shot: Claude 8, GPT 9, APPROVE.

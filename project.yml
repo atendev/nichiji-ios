@@ -4,22 +4,27 @@ options:
   deploymentTarget:
     iOS: "27.0"
 # Internal is a Release build with the dev unlock, for TestFlight.
+# Screenshots is a Release build with the screenshot seed hooks, for the App Store screenshot run only. It signs like Debug.
 # Internal and Release sign manually with the App Store profiles the signing wizard makes.
 configs:
   Debug: debug
   Internal: release
   Release: release
+  Screenshots: release
 settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     DEVELOPMENT_TEAM: 68DPHWR5V5
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "1.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
   configs:
     Internal:
       SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DEV_UNLOCK
+    Screenshots:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) SCREENSHOTS
+      ONLY_ACTIVE_ARCH: YES
 targets:
   Nichiji:
     type: application
@@ -40,6 +45,8 @@ targets:
         buildPhase: resources
       - path: Dataset/AppOnly/stroke-order
         type: folder
+        buildPhase: resources
+      - path: Config/PrivacyInfo.xcprivacy
         buildPhase: resources
       - path: Fonts
         includes: ["*.ttf"]
@@ -96,6 +103,8 @@ targets:
       - Nichiji/Services
       - Nichiji/Widget
       - Nichiji/DesignSystem/Tokens
+      - path: Config/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: Fonts
         includes: ["*.ttf"]
         buildPhase: resources
@@ -160,7 +169,26 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aten.nichiji.uitests
         GENERATE_INFOPLIST_FILE: YES
+  NichijiScreenshotTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [NichijiScreenshotTests]
+    dependencies:
+      - target: Nichiji
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aten.nichiji.screenshottests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
+  NichijiScreenshots:
+    build:
+      targets:
+        Nichiji: all
+        NichijiScreenshotTests: [test]
+    test:
+      config: Screenshots
+      targets:
+        - NichijiScreenshotTests
   Nichiji:
     build:
       targets:
